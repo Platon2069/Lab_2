@@ -33,7 +33,7 @@ WHERE b.publish_year BETWEEN 1990 AND 1999
 4. Добавить в созданную таблицу книги, выпущенные в 80-х годах. 
 
 INSERT INTO books_90s (book_id, title, publish_year, page_count, publisher, author_id, last_name, first_name, middle_name)
-SELECT 
+SELECT
     b.book_id,
     b.title,
     b.publish_year,
@@ -45,7 +45,8 @@ SELECT
     a.middle_name
 FROM books b
 JOIN authors a ON b.author_id = a.author_id
-WHERE b.publish_year BETWEEN 1980 AND 1989;
+WHERE b.publish_year BETWEEN 1980 AND 1989
+  AND b.book_id NOT IN (SELECT book_id FROM books_90s);
 
 5. В созданной таблице для всех книг 1995 года изменить год издания на 1996. 
 
